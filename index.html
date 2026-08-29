@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Groove — Music Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== PLAYER CARD ===== -->
+    <div class="player">
+
+      <!-- Spinning vinyl / album art -->
+      <div class="vinyl-stage">
+        <div class="vinyl" id="vinyl">
+          <img id="cover" src="" alt="Album cover" class="cover" />
+          <div class="vinyl-hole"></div>
+        </div>
+        <div class="tonearm" id="tonearm"></div>
+      </div>
+
+      <!-- Track info -->
+      <div class="track-info">
+        <h1 id="songTitle">Song title</h1>
+        <p id="songArtist">Artist name</p>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-section">
+        <span class="time" id="currentTime">0:00</span>
+        <input type="range" id="progressBar" class="progress-bar" value="0" min="0" max="100" step="0.1" />
+        <span class="time" id="duration">0:00</span>
+      </div>
+
+      <!-- Playback controls -->
+      <div class="controls">
+        <button id="shuffleBtn" class="ctrl-btn ctrl-small" title="Shuffle" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M17 3h4v4M21 3l-7 7M3 21l7-7M3 8l4-4M17 21h4v-4M21 21l-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button id="prevBtn" class="ctrl-btn" title="Previous" aria-label="Previous track">
+          <svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16Z"/><rect x="5" y="4" width="2" height="16"/></svg>
+        </button>
+
+        <button id="playBtn" class="ctrl-btn ctrl-main" title="Play" aria-label="Play or pause">
+          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+        </button>
+
+        <button id="nextBtn" class="ctrl-btn" title="Next" aria-label="Next track">
+          <svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4Z"/><rect x="17" y="4" width="2" height="16"/></svg>
+        </button>
+
+        <button id="repeatBtn" class="ctrl-btn ctrl-small" title="Repeat" aria-label="Repeat track">
+          <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Volume + autoplay -->
+      <div class="lower-row">
+        <div class="volume-section">
+          <svg class="vol-icon" viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3Z"/></svg>
+          <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70" />
+        </div>
+
+        <label class="autoplay-toggle">
+          <input type="checkbox" id="autoplayToggle" checked />
+          <span>Autoplay</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ===== PLAYLIST ===== -->
+    <div class="playlist" id="playlist">
+      <h2>Playlist</h2>
+      <ul id="playlistItems"></ul>
+    </div>
+
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
